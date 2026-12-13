@@ -1,0 +1,25 @@
+package org.LeetCodeSols.HashMaps;
+
+public class num621 {
+    public static int leastInterval(char[] tasks, int n) {
+        int[] counts = new int[26];
+        for (char task : tasks) {
+            counts[task - 'A']++;
+        }
+
+        int maxFreq = 0;
+        for (int count : counts) {
+            maxFreq = Math.max(maxFreq, count);
+        }
+
+        int maxCount = 0;
+        for (int count : counts) {
+            if (count == maxFreq) {
+                maxCount++;
+            }
+        }
+
+        int intervals = (maxFreq - 1) * (n + 1) + maxCount;
+        return Math.max(tasks.length, intervals);
+    }
+}
