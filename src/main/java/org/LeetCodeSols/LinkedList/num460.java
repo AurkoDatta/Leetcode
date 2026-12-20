@@ -4,6 +4,16 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 
+/***
+ * keyToVal holds the current value for every key still in the cache, while keyToFreq holds how many times each key has been accessed since it was inserted
+ * freqToKeys maps a frequency to the set of keys currently sitting at that frequency, using a LinkedHashSet so within a single frequency the keys stay ordered from least recently touched to most recently touched
+ * minFreq always points at the smallest frequency with at least one key still in it, so eviction never has to search for the right frequency to pull from
+ * get returns -1 for a key that was never inserted, and otherwise bumps that key's frequency before handing back its value, since reading it counts as a use
+ * put on an existing key just overwrites its value and bumps its frequency the same way a get would, while put on a new key at full capacity first evicts the oldest entry at minFreq by pulling the first key out of that frequency's LinkedHashSet
+ * a freshly inserted key always starts at frequency 1, which is why minFreq gets reset to 1 every time put adds a brand new key, since frequency 1 is guaranteed to be the lowest frequency again
+ * bumpFreq removes a key from its current frequency's set and drops it into the next frequency's set, and whenever that removal empties the set sitting at minFreq, minFreq moves up by one since nothing is left at the old minimum
+ */
+
 public class num460 {
     private final int capacity;
     private int minFreq;
