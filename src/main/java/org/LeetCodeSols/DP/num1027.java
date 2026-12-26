@@ -5,6 +5,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/***
+ * dp.get(i) is a map from a common difference to the length of the longest arithmetic subsequence ending right at i that uses that difference
+ * for every pair i, j with j before i, diff is just nums[i] minus nums[j]
+ * if j already had a run going with that same diff, nums[i] extends it by one, otherwise nums[i] and nums[j] on their own start a run of length two
+ * dp.get(i) keeps whichever option is longer for that diff, since more than one earlier j could feed into the same diff ending at i
+ * result tracks the longest run found across every index and every diff, which ends up being the answer once the whole array has been scanned
+ */
+
 public class num1027 {
     public static int longestArithSeqLength(int[] nums) {
         int n = nums.length;
